@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 160" role="img" aria-label="FishGPT talking fish">
+  <!-- wooden plaque -->
+  <rect x="22" y="14" width="216" height="132" rx="34" fill="#8a5a33" stroke="#2b1a10" stroke-width="5"/>
+  <rect x="32" y="24" width="196" height="112" rx="26" fill="none" stroke="#c48a55" stroke-width="3" opacity=".8"/>
+  <!-- tail -->
+  <path d="M206 80 L246 44 Q238 80 246 116 Z" fill="#4f7a3a" stroke="#2b1a10" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- dorsal fin -->
+  <path d="M112 50 Q126 22 156 26 Q178 30 192 50 Z" fill="#3f6630" stroke="#2b1a10" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- body -->
+  <path d="M60 52 Q100 42 140 44 Q186 46 210 80 Q186 114 140 116 Q100 118 66 106 Z" fill="#6c9a4a" stroke="#2b1a10" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- belly -->
+  <path d="M70 100 Q100 114 140 114 Q182 112 206 84 Q174 102 138 102 Q100 102 70 100 Z" fill="#e8dfa8"/>
+  <!-- stripe -->
+  <path d="M100 80 Q150 70 200 80" fill="none" stroke="#2f4d24" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 7" opacity=".7"/>
+  <!-- mouth interior -->
+  <path d="M10 40 L66 78 L16 118 Q4 80 10 40 Z" fill="#7a0f18" stroke="#2b1a10" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M30 70 Q48 76 58 78 Q46 84 32 90 Q26 80 30 70 Z" fill="#d94a5a"/>
+  <!-- upper jaw -->
+  <path d="M8 38 Q40 30 76 46 L66 78 Q40 52 8 38 Z" fill="#6c9a4a" stroke="#2b1a10" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- lower jaw -->
+  <path d="M14 120 Q42 104 66 78 L74 106 Q44 126 14 120 Z" fill="#e8dfa8" stroke="#2b1a10" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- gill -->
+  <path d="M90 52 Q80 80 92 106" fill="none" stroke="#2b1a10" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- pectoral fin -->
+  <path d="M108 88 Q126 82 134 100 Q118 106 108 88 Z" fill="#3f6630" stroke="#2b1a10" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- eye -->
+  <circle cx="72" cy="58" r="9.5" fill="#fff" stroke="#2b1a10" stroke-width="3.5"/>
+  <circle cx="70" cy="58" r="4.8" fill="#2b1a10"/>
+  <circle cx="68.5" cy="56.3" r="1.6" fill="#fff"/>
+</svg>

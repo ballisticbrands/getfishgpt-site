@@ -124,3 +124,5 @@ section.cta .muted,section.cta s{color:#d9e7dc}
 .snow i{position:absolute;top:-5%;color:#9fb8d0;font-style:normal;font-size:18px;text-shadow:0 0 2px #fff;opacity:.9;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh) translateX(30px) rotate(200deg)}}
 @media (prefers-reduced-motion:reduce){.snow{display:none}}
+.logo{display:inline-flex;align-items:center;gap:8px}
+.logo-img{height:42px;width:auto;display:block}
