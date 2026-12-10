@@ -125,4 +125,4 @@ section.cta .muted,section.cta s{color:#d9e7dc}
 @keyframes fall{to{transform:translateY(110vh) translateX(30px) rotate(200deg)}}
 @media (prefers-reduced-motion:reduce){.snow{display:none}}
 .logo{display:inline-flex;align-items:center;gap:8px}
-.logo-img{height:42px;width:auto;display:block}
+.logo-img{height:48px;width:auto;display:block}
