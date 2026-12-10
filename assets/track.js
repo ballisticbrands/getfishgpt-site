@@ -1,6 +1,6 @@
 // Analytics loaders + track(). Empty IDs = no-op. Never pass PII (emails) to track().
 (function () {
-  var GA4 = "", CLARITY = "", PIXEL = "";
+  var GA4 = "G-NH4WW6GKJH", CLARITY = "", PIXEL = "";
   window.dataLayer = window.dataLayer || [];
   // Must push the arguments object, not an array (gtag ignores arrays).
   window.gtag = function () { dataLayer.push(arguments); };
