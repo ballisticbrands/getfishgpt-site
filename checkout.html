@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout · FishGPT</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐟</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/track.js"></script>
+<script src="assets/cart.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="./">🐟 FishGPT</a><span class="muted">Checkout</span></div></header>
+<main class="wrap co">
+  <form id="co" novalidate>
+    <h2>Contact</h2>
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+    <h2 style="margin-top:28px">Shipping</h2>
+    <div class="row2">
+      <div class="field"><label for="fn">First name</label><input id="fn" autocomplete="given-name"></div>
+      <div class="field"><label for="ln">Last name</label><input id="ln" autocomplete="family-name"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="st">State</label><input id="st" autocomplete="address-level1"></div>
+      <div class="field"><label for="zip">ZIP</label><input id="zip" autocomplete="postal-code" inputmode="numeric"></div>
+    </div>
+    <p class="fine">Country: United States</p>
+    <button class="btn big" type="submit" style="margin-top:18px">Continue to payment</button>
+    <p class="fine">You won't be charged on this page.</p>
+  </form>
+  <aside class="summary">
+    <h3 style="margin-top:0">Order summary</h3>
+    <div id="sum"></div>
+  </aside>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mh">
+  <div class="box">
+    <button class="x" type="button" id="mx" aria-label="Close">×</button>
+    <div style="font-size:3rem">🐟</div>
+    <h2 id="mh">You're early! He's not shipping yet.</h2>
+    <p>The first batch of FishGPT is still in production and ships <b>spring 2027</b>. We haven't opened payments, so <b>you have not been charged</b>.</p>
+    <p id="mlead">We saved your spot: you'll get the <b>$89 early-bird price</b> by email when orders open.</p>
+    <form id="mform" hidden><input type="email" name="email" placeholder="you@example.com" required aria-label="Email"><button class="btn" type="submit">Save my spot</button></form>
+    <p class="fine">No spam. One email when he's ready, then you decide.</p>
+    <a class="btn ghost" href="./" style="margin-top:14px">Back to FishGPT</a>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var c = Cart.get(), P = Number("89"), L = Number("99");
+  if (!c) { location.replace("./"); return; }
+  var it = Cart.item(c), total = P * c.qty;
+  document.getElementById("sum").innerHTML =
+    '<div class="line"><div class="thumb">🐟</div><div><b>FishGPT</b> × ' + c.qty + '<br><span class="muted">Personality: ' + esc(c.character) + '</span></div><div class="right"><b>$' + total + '</b></div></div>' +
+    '<div class="sumrow"><span>Subtotal</span><span><s class="muted">$' + L * c.qty + '</s> $' + total + '</span></div>' +
+    '<div class="sumrow"><span>Shipping</span><span>Free</span></div>' +
+    '<div class="sumrow total"><span>Total</span><span>$' + total + '</span></div>';
+  track("begin_checkout", { currency: "USD", value: total, items: [it] });
+
+  var modal = document.getElementById("modal"), scrim = document.getElementById("scrim");
+  function show(hasEmail) {
+    document.getElementById("mform").hidden = hasEmail;
+    document.getElementById("mlead").innerHTML = hasEmail
+      ? "We saved your spot: you'll get the <b>$89 early-bird price</b> by email when orders open."
+      : "Leave your email and we'll hold the <b>$89 early-bird price</b> for you.";
+    modal.classList.add("on"); scrim.classList.add("on");
+  }
+  function hide() { modal.classList.remove("on"); scrim.classList.remove("on"); }
+  document.getElementById("mx").onclick = hide; scrim.onclick = hide;
+
+  document.getElementById("co").addEventListener("submit", function (e) {
+    e.preventDefault();
+    track("add_payment_info", { currency: "USD", value: total, items: [it] });
+    var em = document.getElementById("email").value.trim(), ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);
+    if (ok) saveEmail(em, "checkout");
+    show(ok);
+  });
+  document.getElementById("mform").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var em = e.target.email.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return;
+    saveEmail(em, "popup"); show(true);
+  });
+});
+</script>
+</body>
+</html>
