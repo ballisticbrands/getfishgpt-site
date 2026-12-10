@@ -1,5 +1,5 @@
 // Cart in localStorage + waitlist submit. No payment of any kind.
-var PRICE = Number("89"), ENDPOINT = "https://script.google.com/macros/s/AKfycbxrHz7tiE2LJxgJyPFmuoUGR8FJSZfxf3oBrx5be32W3EImjlGPk1aqD0Fc6itTjXUc/exec";
+var PRICE = Number("83"), ENDPOINT = "https://script.google.com/macros/s/AKfycbxrHz7tiE2LJxgJyPFmuoUGR8FJSZfxf3oBrx5be32W3EImjlGPk1aqD0Fc6itTjXUc/exec";
 var Cart = {
   get: function () { try { return JSON.parse(localStorage.getItem("cart") || "null"); } catch (e) { return null; } },
   set: function (c) { localStorage.setItem("cart", JSON.stringify(c)); Cart.render(); },
@@ -15,7 +15,7 @@ var Cart = {
       '<div class="line"><div class="thumb" aria-hidden="true">🐟</div><div><b>FishGPT</b><br><span class="muted">Personality: ' + esc(c.character) + '</span>' +
       '<div class="qty"><button type="button" data-q="-1" aria-label="Less">−</button><span>' + c.qty + '</span><button type="button" data-q="1" aria-label="More">+</button></div></div>' +
       '<div class="right"><s class="muted">$' + (99 * c.qty) + '</s><br><b>$' + (PRICE * c.qty) + '</b></div></div>' +
-      '<a class="btn big" href="checkout.html">Checkout</a><p class="fine">Early-bird price. Taxes calculated at checkout.</p>';
+      '<a class="btn big" href="checkout.html">Checkout</a><p class="fine">🎄 Christmas sale price. Ships spring 2027.</p>';
     body.querySelectorAll("[data-q]").forEach(function (b) {
       b.onclick = function () { var c = Cart.get(); c.qty = Math.max(0, Math.min(5, c.qty + Number(b.dataset.q))); c.qty ? Cart.set(c) : Cart.clear(); };
     });

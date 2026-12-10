@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FishGPT: The AI Talking Fish That Actually Talks Back</title>
-<meta name="description" content="FishGPT is a retro wall-mounted singing fish with a real AI brain. Push the button and have an actual conversation. Seven personalities. Early-bird $89.">
+<meta name="description" content="FishGPT is a retro wall-mounted singing fish with a real AI brain. Push the button and have an actual conversation. Seven personalities. Christmas sale $83.">
 <link rel="canonical" href="https://getfishgpt.com/">
 <meta property="og:title" content="FishGPT: the talking wall fish that talks back">
-<meta property="og:description" content="A retro singing fish with a real AI brain. Early-bird $89.">
+<meta property="og:description" content="A retro singing fish with a real AI brain. Christmas sale $83.">
 <meta property="og:type" content="product">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐟</text></svg>">
 <link rel="stylesheet" href="assets/style.css">
@@ -15,25 +15,29 @@
 <script src="assets/cart.js" defer></script>
 </head>
 <body>
-<div class="bar">Early-bird pricing on the first batch: <b>$89</b> (reg. $99)</div>
+<div class="snow" aria-hidden="true"><i style="left:3%;animation-delay:-2s;animation-duration:11s">❄</i><i style="left:11%;animation-delay:-7s;animation-duration:14s">❄</i><i style="left:19%;animation-delay:-1s;animation-duration:9s">❄</i><i style="left:27%;animation-delay:-5s;animation-duration:13s">❄</i><i style="left:36%;animation-delay:-9s;animation-duration:12s">❄</i><i style="left:44%;animation-delay:-3s;animation-duration:10s">❄</i><i style="left:52%;animation-delay:-6s;animation-duration:15s">❄</i><i style="left:61%;animation-delay:-0s;animation-duration:11s">❄</i><i style="left:69%;animation-delay:-8s;animation-duration:13s">❄</i><i style="left:77%;animation-delay:-4s;animation-duration:9s">❄</i><i style="left:85%;animation-delay:-10s;animation-duration:14s">❄</i><i style="left:93%;animation-delay:-2s;animation-duration:12s">❄</i></div>
+<div class="bar">🎄 Christmas sale: <b>$83</b> <s>$99</s>, save $16 on a first-batch pre-order 🎁</div>
 <header class="top"><div class="wrap">
-  <a class="logo" href="./">🐟 FishGPT</a>
+  <a class="logo" href="./"><span class="hat">🐟</span> FishGPT</a>
   <button class="cartbtn" type="button" data-open-cart aria-label="Open cart">🛒<span data-cart-count hidden>0</span></button>
 </div></header>
 
 <main>
 <div class="wrap hero">
   <div class="media" id="hero-media">
-    <!-- HERO VIDEO: replace this block with <video autoplay muted loop playsinline poster="assets/hero.jpg"><source src="assets/hero.mp4" type="video/mp4"></video> -->
-    <div><div class="ph">🐟</div></div>
-    <div class="cap">Demo video coming soon</div>
+    <!-- HERO VIDEO: drop our own clip at src/assets/hero.mp4 (+ optional hero.jpg poster). Until it exists, the placeholder shows. -->
+    <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero.jpg" hidden>
+      <source src="assets/hero.mp4" type="video/mp4">
+    </video>
+    <div class="ph-wrap" id="hero-ph"><div class="ph">🐟</div><div class="cap">Demo video coming soon</div></div>
+    <button type="button" class="sound" id="hero-sound" hidden aria-label="Turn sound on">🔊 Tap for sound</button>
   </div>
   <div>
-    <span class="tag">New · AI inside</span>
+    <span class="tag xmas">🎅 Christmas sale · AI inside</span>
     <h1>The talking wall fish that actually talks back.</h1>
     <p>Remember the singing fish on your uncle's wall? FishGPT looks just like it, but with a real AI brain. Push the red button and <b>have an actual conversation</b>. He listens, roasts you, remembers you, and never sings the same song twice.</p>
-    <div class="price"><b>$89</b><s>$99</s><span class="tag">Early-bird</span></div>
-    <p class="fine" style="margin-top:0">$99 at launch. Early-bird price for the first batch only.</p>
+    <div class="price"><b>$83</b><s>$99</s><span class="tag red">Xmas −16%</span></div>
+    <p class="fine" style="margin-top:0">Christmas pre-order price, first batch only. $99 after the holidays. Ships spring 2027 (not in time for Christmas).</p>
 
     <form id="buy" class="picker">
       <label class="h">Pick his personality</label>
@@ -47,7 +51,7 @@
         <label><input type="radio" name="character" value="Sir Reginald"><span>Sir Reginald</span></label>
       </div>
       <p class="fine">Switch personalities any time.</p>
-      <button class="btn big" type="submit" style="margin-top:16px">Add to cart, $89</button>
+      <button class="btn big" type="submit" style="margin-top:16px">Add to cart, $83</button>
     </form>
     <ul class="bullets">
       <li>Real conversations: no scripts, no canned lines</li>
@@ -55,6 +59,17 @@
       <li>Connect Wi-Fi once and hang him up. That's it.</li>
       <li>Runs on 4×AA batteries. Mouth, head and tail move as he talks.</li>
     </ul>
+  </div>
+</div>
+
+<div class="trust" aria-label="Why buy">
+  <div class="wrap trust-in">
+    <div class="trust-item"><b>No charge today</b><span>Pay when he ships</span></div>
+    <div class="trust-item"><b>Free US shipping</b><span>On every Christmas pre-order</span></div>
+    <div class="trust-item"><b>7 personalities</b><span>Switch any time</span></div>
+    <!-- PLACEHOLDERS: only shown with ?preview. Fill with REAL press and a REAL Trustpilot widget before removing data-preview. Never publish invented logos or ratings. -->
+    <div class="trust-item" data-preview><b>As seen on</b><span>[press logo] · [press logo] · [press logo]</span></div>
+    <div class="trust-item" data-preview><b>★★★★★ Trustpilot</b><span>[Trustpilot widget]</span></div>
   </div>
 </div>
 
@@ -93,7 +108,7 @@
 <section><div class="wrap" style="max-width:820px">
   <h2>Questions</h2>
   <details><summary>Is it really AI?</summary><p>Yes. FishGPT uses a large language model and a custom AI voice. Everything he says is generated live; he'll always tell you he's an AI if you ask.</p></details>
-  <details><summary>When does it ship?</summary><p>The first batch is in production and ships spring 2027. Early-bird buyers are first in line.</p></details>
+  <details><summary>When does it ship?</summary><p>The first batch is in production and ships spring 2027. Christmas pre-order buyers are first in line.</p></details>
   <details><summary>Does it need Wi-Fi?</summary><p>Yes, he thinks in the cloud, so he needs a 2.4 GHz Wi-Fi connection to talk.</p></details>
   <details><summary>Is there a subscription?</summary><p>Everyday chatting is included. Heavy-use options may come later; you'll never be charged without opting in.</p></details>
   <details><summary>Is it for kids?</summary><p>No. FishGPT is an adult novelty gift (18+). Some personalities are PG-13.</p></details>
@@ -102,8 +117,9 @@
 </div></section>
 
 <section class="alt cta"><div class="wrap">
-  <h2>Hang a fish with a brain.</h2>
-  <div class="price" style="justify-content:center"><b>$89</b><s>$99</s></div>
+  <h2>🎄 The gift nobody else will give.</h2>
+  <p class="muted">Christmas pre-order price, first batch only. Ships spring 2027.</p>
+  <div class="price" style="justify-content:center"><b>$83</b><s>$99</s></div>
   <a class="btn" href="#buy">Pick your fish</a>
 </div></section>
 </main>
@@ -118,7 +134,21 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-  var item = { item_id: "fish-1", item_name: "FishGPT", price: Number("89"), quantity: 1 };
+  if (/[?&]preview\b/.test(location.search)) document.documentElement.classList.add("preview");
+  var v = document.getElementById("hero-video"), ph = document.getElementById("hero-ph"), snd = document.getElementById("hero-sound");
+  fetch("assets/hero.mp4", { method: "HEAD" }).then(function (r) {
+    if (!r.ok) return;
+    v.hidden = false; ph.hidden = true; snd.hidden = false;
+    // Try sound-on first; browsers usually block that until the visitor interacts, so fall back to muted + the button.
+    v.muted = false;
+    v.play().then(function () { snd.hidden = true; }).catch(function () { v.muted = true; v.play().catch(function () {}); });
+    function unmute() { v.muted = false; v.currentTime = 0; v.play(); snd.hidden = true; track("select_content", { content_type: "video", item_id: "hero_unmute" }); }
+    snd.onclick = unmute;
+    v.addEventListener("click", function () { if (v.muted) unmute(); });
+    // First interaction anywhere on the page also turns sound on.
+    ["pointerdown", "keydown"].forEach(function (ev) { addEventListener(ev, function once(e) { if (v.muted && e.target !== snd) unmute(); removeEventListener(ev, once); }, { once: true }); });
+  }).catch(function () {});
+  var item = { item_id: "fish-1", item_name: "FishGPT", price: Number("83"), quantity: 1 };
   track("view_item", { currency: "USD", value: item.price, items: [item] });
   var scrim = document.querySelector(".scrim"), drawer = document.querySelector(".drawer");
   function open() { scrim.classList.add("on"); drawer.classList.add("on"); }
