@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-Disallow: /checkout.html
-Sitemap: https://getfishgpt.com/sitemap.xml

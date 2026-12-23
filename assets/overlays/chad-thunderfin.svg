@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1087 544">
+  <g transform="translate(11 -38) scale(1.07)">
+  <!-- cigar: its brown end sits at the mouth corner, tip glowing out front -->
+  <g transform="translate(92 222) rotate(-38)">
+    <rect x="-98" y="-15" width="98" height="30" rx="9" fill="#7B4A1E"/>
+    <rect x="-52" y="-15" width="13" height="30" fill="#FFC20E"/>
+    <rect x="-103" y="-15" width="20" height="30" rx="8" fill="#FF6A00"/>
+  </g>
+  <!-- sunglasses: arm back along the head, big black lens over the eye -->
+  <polygon fill="#111111" points="176,150 300,128 302,140 178,164"/>
+  <path fill="#111111" d="M104 146 Q104 128 147 126 Q192 128 190 152 Q186 186 148 188 Q106 186 104 146 Z"/>
+  <polygon fill="#FFFFFF" points="122,142 140,136 132,164 116,166"/>
+</g>
+</svg>
