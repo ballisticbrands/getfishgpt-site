@@ -38,32 +38,25 @@ const $ = (id) => document.getElementById(id);
 let sel = (FISH.find((f) => "#" + f.id === location.hash) || FISH[0]).id;
 let ovId = null, ovEl = null, ovDir = 1, first = true;
 
-// ---- the fish photo (same one as the phone app) ----
-{
-  const im = new Image();
-  im.onload = () => {
-    $("fish").getContext("2d").drawImage(im, 0, 0, 1000, 600);
-  };
-  im.src = "assets/fish/photo.jpg";
-}
-
 // ---- costume overlays: old one slides off, new one slides in from the other side, at constant speed ----
+// All costumes live in the stage from the start (decoded, parked off to the right, clipped by the stage), so a
+// slide never waits on a download. Out = to the side you swiped towards, in = from the other side.
+const OV = {};
+for (const id of OVERLAYS) {
+  const el = document.createElement("img");
+  el.className = "ov"; el.src = `assets/overlays/${id}.svg`; el.alt = ""; el.decoding = "async";
+  $("stage").appendChild(el); OV[id] = el;
+}
 function setOverlay(id, animate, dir) {
   const want = OVERLAYS.has(id) ? id : null;
   if (want === ovId) return;
-  const dist = window.innerWidth;
-  if (ovEl) {
-    const old = ovEl;
-    if (animate) { old.style.transform = `translateX(${-dir * dist}px)`; setTimeout(() => old.remove(), 600); } else old.remove();
-  }
-  ovId = want; ovEl = null;
-  if (!want) return;
-  const el = document.createElement("img");
-  el.className = "ov"; el.src = `assets/overlays/${want}.svg`; el.alt = "";
-  if (animate) el.style.transform = `translateX(${dir * dist}px)`;
-  $("stage").appendChild(el);
-  if (animate) { void el.offsetWidth; el.style.transform = "translateX(0)"; }
-  ovEl = el;
+  if (ovEl) ovEl.style.transform = animate ? `translateX(${-dir * 100}%)` : "translateX(100%)";
+  ovId = want; ovEl = want ? OV[want] : null;
+  if (!ovEl) return;
+  const el = ovEl;
+  if (!animate) { el.style.transition = "none"; el.style.transform = "translateX(0)"; void el.offsetWidth; el.style.transition = ""; return; }
+  el.style.transition = "none"; el.style.transform = `translateX(${dir * 100}%)`; void el.offsetWidth;  // jump to the start side
+  el.style.transition = ""; el.style.transform = "translateX(0)";
 }
 
 function fitName() {  // keep the name on one line: shrink until it fits

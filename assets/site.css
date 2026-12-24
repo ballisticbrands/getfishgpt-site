@@ -9,20 +9,23 @@ html,body{margin:0;min-height:100%;color:var(--ink);font-family:-apple-system,"S
 .topbar b{color:var(--accent)}
 main{overflow-x:clip;max-width:520px;margin:0 auto;padding:0 20px 200px}
 h1{font-size:56px;line-height:1.02;margin:22px 0 4px;text-align:center;letter-spacing:-.02em;white-space:nowrap}
-.stage{position:relative;width:100%;max-width:440px;margin:4px auto 0;overflow-x:clip}
-#fish{display:block;width:100%;height:auto;mix-blend-mode:multiply}  /* the photo's white background melts into the water */
-.ov{z-index:1;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:transform .55s linear;will-change:transform}
+.stage{position:relative;width:100%;overflow-x:clip}
+#fish{display:block;width:100%;height:auto}
+.ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform:translateX(100%);transition:transform .55s linear;will-change:transform}  /* parked off to the right until used; the stage clips it */
 .tagline{text-align:center;color:#9a5b00;font-weight:600;margin:8px 0 0;font-size:17px}
 .desc{display:flex;gap:14px;align-items:flex-start;background:var(--card);border-radius:18px;padding:16px;margin-top:16px}
 .desc p{margin:0;font-size:16px;line-height:1.4}
 .play{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--accent);color:#1b1400;display:grid;place-items:center;cursor:pointer}
 .play svg{width:22px;height:22px;margin-left:3px}
-/* "PRESS TO TALK" written on the fish itself, arrow pointing down at the red button */
-.talk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.talk #talk{pointer-events:auto;cursor:pointer}
-.talk text{font:900 58px "Cooper Black","Rockwell Extra Bold",Rockwell,Georgia,serif;letter-spacing:.02em;fill:#0b3a52;stroke:#fff;stroke-width:9;paint-order:stroke;stroke-linejoin:round}
-.talk .ar{animation:nudge 1.1s ease-in-out infinite}
-@keyframes nudge{50%{transform:translateY(10px)}}
+/* "PRESS TO TALK" under the fish, arrow pointing up at it */
+.fishcol{width:100%;max-width:440px;margin:4px auto 0}
+.fishcol .stage{margin:0 auto}
+.talkrow{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;margin-top:-6px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink);
+  font:900 clamp(26px,8.5vw,40px)/1.05 "Cooper Black","Rockwell Extra Bold",Rockwell,Georgia,serif;letter-spacing:.02em;
+  text-shadow:0 0 6px #fff,0 0 3px #fff,0 2px 0 #fff}
+.talkrow .ar{width:34px;height:40px;animation:nudge 1.1s ease-in-out infinite}
+.talkrow:active{transform:scale(.97)}
+@keyframes nudge{50%{transform:translateY(-8px)}}
 h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:26px 0 10px}
 .chips{display:flex;gap:10px;overflow-x:auto;margin:0 -20px;padding:2px 20px 8px;scroll-snap-type:x proximity}
 .chip{flex:none;scroll-snap-align:start;border:2px solid transparent;background:var(--card);color:var(--ink);border-radius:14px;padding:12px 16px;font-size:16px;font-weight:600;cursor:pointer}
@@ -40,13 +43,16 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)
 .box p{margin:8px 0;font-size:16px;line-height:1.45}
 .box .x{position:absolute;top:8px;right:12px;border:0;background:none;font-size:30px;line-height:1;color:var(--dim);cursor:pointer}
 .box .ok{margin-top:14px;border:0;border-radius:14px;background:var(--accent);color:#1b1400;font-size:18px;font-weight:800;padding:14px 26px;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.talk .ar{animation:none}}
+@media (prefers-reduced-motion:reduce){.talkrow .ar{animation:none}.ov{transition:none}}
 /* desktop: fish on the left, everything else on the right */
 @media (min-width:900px){
   .topbar{padding:14px 12px}
   main{max-width:1360px;padding:36px 48px 140px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:48px;align-content:start}
   main>*{grid-column:2}
-  .stage{grid-column:1;grid-row:1/span 8;max-width:none;align-self:center;margin:0}
+  .fishcol{grid-column:1;grid-row:1/span 8;max-width:none;align-self:center;margin:0}
+  .stage{max-width:none}
+  .talkrow{font-size:46px;margin-top:0}
+  .talkrow .ar{width:42px;height:50px}
   h1{text-align:left;margin:0 0 4px}
   .tagline{text-align:left;font-size:20px;margin-top:6px}
   .desc{margin-top:20px}.desc p{font-size:18px}
