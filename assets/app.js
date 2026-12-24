@@ -33,6 +33,7 @@ const FISH = [
 ];
 const OVERLAYS = new Set(["chad-thunderfin", "donald-j-trout", "king-leonibass", "salmon-claus"]);
 const NAME = "FishGPT";
+const track = window.track || (() => {});  // assets/track.js (buffered GA4 + Meta)
 const $ = (id) => document.getElementById(id);
 let sel = (FISH.find((f) => "#" + f.id === location.hash) || FISH[0]).id;
 let ovId = null, ovEl = null, ovDir = 1, first = true;
@@ -86,12 +87,12 @@ function setOverlay(id, animate, dir) {
 }
 
 function fitName() {  // keep the name on one line: shrink until it fits
-  const h = $("name"); let size = 56; h.style.fontSize = size + "px";
+  const h = $("name"); let size = window.innerWidth >= 900 ? 80 : 56; h.style.fontSize = size + "px";
   while (h.scrollWidth > h.clientWidth && size > 16) h.style.fontSize = (size -= 2) + "px";
 }
 function fitBrand() {  // "getFishGPT.com" spans the screen width with a margin
   const b = $("brand"); b.style.fontSize = "100px";
-  b.style.fontSize = Math.floor(100 * ($("brand").parentElement.clientWidth - 70) / b.getBoundingClientRect().width) + "px";
+  b.style.fontSize = Math.min(54, Math.floor(100 * ($("brand").parentElement.clientWidth - 70) / b.getBoundingClientRect().width)) + "px";
 }
 
 function render() {
@@ -112,7 +113,7 @@ function choose(id) {
   if (id === sel) return;
   ovDir = FISH.findIndex((y) => y.id === id) > FISH.findIndex((y) => y.id === sel) ? 1 : -1;
   sel = id; render();
-  if (window.gtag) gtag("event", "select_content", { content_type: "personality", item_id: id });
+  track("select_content", { content_type: "personality", item_id: id });
 }
 function go(step) { const i = FISH.findIndex((x) => x.id === sel); choose(FISH[(i + step + FISH.length) % FISH.length].id); }
 
@@ -124,16 +125,21 @@ document.addEventListener("touchend", (e) => {
   if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(dx < 0 ? 1 : -1);
 }, { passive: true });
 
-// play button (preview of the voice) and "Preview" (talk to the fish): not built yet
+// play button (voice preview) and "Press to talk" (conversation with the fish): not built yet
 $("play").onclick = () => {};
-$("preview").onclick = () => {};
+$("talk").onclick = () => {};  // starts the conversation with the fish: not built yet
 
 // "Order" opens the honest popup: not shipping yet, nothing charged
 const showModal = (on) => { $("scrim").classList.toggle("on", on); $("modal").classList.toggle("on", on); };
-$("order").onclick = () => { showModal(true); if (window.gtag) gtag("event", "add_to_cart"); };
+$("order").onclick = () => {
+  showModal(true);
+  track("add_to_cart", { items: [{ item_id: "fishgpt", item_name: NAME, item_variant: sel }] }, "AddToCart",
+    { content_type: "product", content_ids: ["fishgpt"], content_name: NAME });
+};
 $("scrim").onclick = $("mx").onclick = $("mok").onclick = () => showModal(false);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") showModal(false); });
 
+document.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
 window.addEventListener("resize", () => { fitName(); fitBrand(); });
 render(); fitBrand();
 if (document.fonts) document.fonts.ready.then(() => { fitBrand(); fitName(); });

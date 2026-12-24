@@ -1,2 +1,22 @@
+# Default: allow all crawlers
 User-agent: *
 Allow: /
+
+# AI / answer engines: explicit allow (the wildcard already permits them; this is
+# deliberate intent, so nobody "tidies up" by blocking them later)
+User-agent: GPTBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: anthropic-ai
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://getfishgpt.com/sitemap.xml

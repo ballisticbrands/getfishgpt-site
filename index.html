@@ -9,8 +9,20 @@
 <link rel="icon" href="assets/fish-icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fish/0376.webp" as="image">
 <link rel="stylesheet" href="assets/site.css">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NH4WW6GKJH"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-NH4WW6GKJH');</script>
+<meta name="facebook-domain-verification" content="2hx22yz2li8s8bt1ezcaiusel4l75z">
+<link rel="canonical" href="https://getfishgpt.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FishGPT">
+<meta property="og:title" content="FishGPT: the AI talking fish">
+<meta property="og:description" content="FishGPT is a talking fish on a plaque with an AI inside. Pick his personality, hear him talk back.">
+<meta property="og:url" content="https://getfishgpt.com/">
+<meta property="og:image" content="https://getfishgpt.com/assets/fish/0376.webp">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://getfishgpt.com/#org","name":"FishGPT","url":"https://getfishgpt.com/","logo":"https://getfishgpt.com/assets/fish-icon.svg","email":"hello@getfishgpt.com"},
+ {"@type":"WebSite","@id":"https://getfishgpt.com/#website","name":"FishGPT","url":"https://getfishgpt.com/","description":"FishGPT is a talking fish on a plaque with an AI inside. Pick his personality, hear him talk back.","publisher":{"@id":"https://getfishgpt.com/#org"},"inLanguage":"en"}
+]}
+</script>
 </head>
 <body>
 <div class="topbar"><span id="brand">get<b>FishGPT</b>.com</span></div>
@@ -22,7 +34,7 @@
     <button class="play" id="play" type="button" aria-label="Play preview"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></button>
     <p id="desc"></p>
   </div>
-  <button class="preview" id="preview" type="button">Preview</button>
+  <button class="talk" id="talk" type="button"><svg class="arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V10M10 22L24 8l14 14" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Press to talk</span></button>
   <h2>Personalities</h2>
   <div class="chips" id="chips"></div>
   <p class="fine"><b>FishGPT is an AI character, not a person.</b> For adults (18+). Questions: <a href="mailto:hello@getfishgpt.com">hello@getfishgpt.com</a></p>
@@ -38,6 +50,7 @@
     <button class="ok" type="button" id="mok">Got it</button>
   </div>
 </div>
+<script src="assets/track.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
