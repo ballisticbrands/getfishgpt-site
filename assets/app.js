@@ -63,10 +63,6 @@ function fitName() {  // keep the name on one line: shrink until it fits
   const h = $("name"); let size = window.innerWidth >= 900 ? 80 : 56; h.style.fontSize = size + "px";
   while (h.scrollWidth > h.clientWidth && size > 16) h.style.fontSize = (size -= 2) + "px";
 }
-function fitBrand() {  // "getFishGPT.com" spans the screen width with a margin
-  const b = $("brand"); b.style.fontSize = "100px";
-  b.style.fontSize = Math.min(54, Math.floor(100 * ($("brand").parentElement.clientWidth - 70) / b.getBoundingClientRect().width)) + "px";
-}
 
 function render() {
   const p = FISH.find((x) => x.id === sel);
@@ -113,6 +109,6 @@ $("scrim").onclick = $("mx").onclick = $("mok").onclick = () => showModal(false)
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") showModal(false); });
 
 document.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
-window.addEventListener("resize", () => { fitName(); fitBrand(); });
-render(); fitBrand();
-if (document.fonts) document.fonts.ready.then(() => { fitBrand(); fitName(); });
+window.addEventListener("resize", () => { fitName(); });
+render();
+if (document.fonts) document.fonts.ready.then(() => { fitName(); });
