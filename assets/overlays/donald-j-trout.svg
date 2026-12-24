@@ -1,14 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1087 544">
-  <g transform="translate(11 -38) scale(1.07)">
-  <g transform="translate(0 24)"><!-- hair: felt wedge draped behind the eye, pointed down at the gill, spiky tuft up front -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600">
+  <!-- hair: felt wedge draped behind the eye, pointed down at the gill, spiky tuft up front -->
   <polygon fill="#FFC20E" points="178,112 232,100 318,92 328,125 332,165 324,200 296,184 262,166 222,150 192,142"/>
   <polygon fill="#FFC20E" points="172,116 120,42 146,36 190,108"/>
   <polygon fill="#FFC20E" points="176,114 148,30 174,26 198,106"/>
   <polygon fill="#FFC20E" points="184,112 180,24 204,28 214,104"/>
   <polygon fill="#FFC20E" points="194,112 214,32 236,40 226,106"/>
-  </g>
   <!-- red tie -->
   <polygon fill="#E00000" points="283,250 337,244 351,274 325,288 293,282"/>
   <polygon fill="#E00000" points="293,284 327,290 352,420 316,450 278,422"/>
-</g>
 </svg>

@@ -1,10 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1087 544">
-  <g transform="translate(11 -38) scale(1.07)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600">
   <!-- red hat, flopping back (shifted back on the head) -->
-  <g transform="translate(93 29.6) scale(.7)">
+  <g transform="translate(55 0)">
     <polygon fill="#D50000" points="96,116 140,74 210,34 290,16 360,34 420,80 476,138 432,126 372,100 324,80"/>
     <polygon fill="#FFFFFF" points="86,150 88,112 322,76 330,92 328,116 126,150"/>
     <circle cx="486" cy="152" r="30" fill="#FFFFFF"/>
   </g>
-</g>
 </svg>

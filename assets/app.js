@@ -38,34 +38,14 @@ const $ = (id) => document.getElementById(id);
 let sel = (FISH.find((f) => "#" + f.id === location.hash) || FISH[0]).id;
 let ovId = null, ovEl = null, ovDir = 1, first = true;
 
-// ---- the fish: our own photo (frame 0376) with the FishGPT plate painted over the original nameplate ----
-const canvas = $("fish"), g = canvas.getContext("2d");
-function drawPlate(P) {
-  const { cx, cy, rx, ry } = P, [bx, by, br] = P.btn;
-  g.save();
-  g.fillStyle = "rgba(0,0,0,.35)"; g.beginPath(); g.ellipse(cx + 2, cy + 4, rx + 2, ry + 2, 0, 0, 7); g.fill();
-  const brass = g.createLinearGradient(0, cy - ry, 0, cy + ry);
-  brass.addColorStop(0, "#f4ecd2"); brass.addColorStop(0.5, "#d9c690"); brass.addColorStop(1, "#a88f55");
-  g.fillStyle = brass; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 7); g.fill();
-  g.strokeStyle = "#7c6a3f"; g.lineWidth = 1.5; g.stroke();
-  g.globalAlpha = 0.18; g.strokeStyle = "#fff"; g.lineWidth = 1;
-  for (let y = cy - ry + 4; y < cy + ry; y += 3) { const dx = rx * Math.sqrt(Math.max(0, 1 - ((y - cy) / ry) ** 2)); g.beginPath(); g.moveTo(cx - dx + 3, y); g.lineTo(cx + dx - 3, y); g.stroke(); }
-  g.globalAlpha = 1;
-  g.strokeStyle = "rgba(255,255,255,.5)"; g.lineWidth = 1; g.beginPath(); g.ellipse(cx, cy, rx - 5, ry - 4, 0, 0, 7); g.stroke();
-  g.fillStyle = "#4a3c1c"; g.font = `900 ${Math.round(rx * 0.24)}px "Cooper Black","Rockwell Extra Bold",Rockwell,Georgia,serif`;
-  g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(NAME, cx, cy + ry * 0.42);
-  g.fillStyle = "#2a0a0a"; g.beginPath(); g.ellipse(bx, by + 2, br + 3, (br + 3) * 0.72, 0, 0, 7); g.fill();
-  const red = g.createRadialGradient(bx - 4, by - 4, 1, bx, by, br + 2);
-  red.addColorStop(0, "#ff8a8a"); red.addColorStop(0.5, "#d4141c"); red.addColorStop(1, "#6d070b");
-  g.fillStyle = red; g.beginPath(); g.ellipse(bx, by, br, br * 0.8, 0, 0, 7); g.fill();
-  g.fillStyle = "rgba(255,255,255,.7)"; g.beginPath(); g.ellipse(bx - 3.5, by - 3.5, 3.6, 2, -0.3, 0, 7); g.fill();
-  g.restore();
-}
-fetch("assets/fish/frames.json").then((r) => r.json()).then((spec) => {
+// ---- the fish photo (same one as the phone app) ----
+{
   const im = new Image();
-  im.onload = () => { canvas.width = spec.size[0]; canvas.height = spec.size[1]; g.drawImage(im, 0, 0); drawPlate(spec.plate); };
-  im.src = "assets/fish/0376.webp";
-});
+  im.onload = () => {
+    $("fish").getContext("2d").drawImage(im, 0, 0, 1000, 600);
+  };
+  im.src = "assets/fish/photo.jpg";
+}
 
 // ---- costume overlays: old one slides off, new one slides in from the other side, at constant speed ----
 function setOverlay(id, animate, dir) {
@@ -127,7 +107,7 @@ document.addEventListener("touchend", (e) => {
 
 // play button (voice preview) and "Press to talk" (conversation with the fish): not built yet
 $("play").onclick = () => {};
-$("talk").onclick = () => {};  // starts the conversation with the fish: not built yet
+$("talk").onclick = () => {};  // "PRESS TO TALK" written on the fish: starts the conversation (not built yet)
 
 // "Order" opens the honest popup: not shipping yet, nothing charged
 const showModal = (on) => { $("scrim").classList.toggle("on", on); $("modal").classList.toggle("on", on); };

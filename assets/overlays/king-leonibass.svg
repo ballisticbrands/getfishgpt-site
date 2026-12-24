@@ -1,14 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1087 544">
-  <g transform="translate(11 -38) scale(1.07)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600">
   <!-- red cape streaming back from the neck -->
   <polygon fill="#C8102E" points="322,138 430,150 570,205 690,285 560,268 450,318 405,372 340,268"/>
   <circle cx="334" cy="196" r="15" fill="#FFC20E"/>
   <!-- red horsehair crest -->
-  <g transform="translate(0 45.6) scale(1 .75)"><path fill="#C8102E" d="M112 112 C120 16 300 -6 342 100 L308 100 C282 86 176 84 152 112 Z"/></g>
+  <path fill="#C8102E" d="M112 112 C120 16 300 -6 342 100 L308 100 C282 86 176 84 152 112 Z"/>
   <!-- bronze helmet dome -->
   <path fill="#C9922B" d="M88 160 Q88 80 210 68 Q326 66 334 152 L300 148 Q220 130 150 148 Z"/>
   <!-- nose guard + cheek guard -->
   <polygon fill="#C9922B" points="94,152 122,150 114,232 92,232"/>
   <polygon fill="#C9922B" points="262,138 328,130 318,214 290,246 258,202"/>
-</g>
 </svg>
