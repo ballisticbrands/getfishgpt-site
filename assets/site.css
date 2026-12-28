@@ -64,3 +64,4 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)
   .bar{background:linear-gradient(transparent,rgba(111,191,227,.85) 60%)}
   .order{max-width:640px;font-size:28px}
 }
+.play.playing svg{margin-left:0}

@@ -2,7 +2,7 @@
 const FISH = [
  {
   "id": "big-earl",
-  "name": "Big Earl",
+  "name": "Billy",
   "tagline": "The sarcastic bass who's been on your wall since 1987.",
   "description": "A sarcastic old largemouth bass who's hung on your wall since 1987. Dry humor, wildly exaggerated fishing stories, and constant complaints about the wall."
  },
@@ -95,8 +95,8 @@ document.addEventListener("touchend", (e) => {
 }, { passive: true });
 
 // play button (voice preview) and "Press to talk" (conversation with the fish): not built yet
-$("play").onclick = () => {};
-$("talk").onclick = () => {};  // "PRESS TO TALK" written on the fish: starts the conversation (not built yet)
+// ($("play") preview audio: see assets/preview.js)
+$("talk").onclick = () => { if (window.FishTalk) window.FishTalk.toggle(sel); };  // "PRESS TO TALK": live conversation, see assets/talk.js
 
 // "Order" opens the honest popup: not shipping yet, nothing charged
 const showModal = (on) => { $("scrim").classList.toggle("on", on); $("modal").classList.toggle("on", on); };
