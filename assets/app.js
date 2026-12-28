@@ -83,6 +83,7 @@ function choose(id) {
   ovDir = FISH.findIndex((y) => y.id === id) > FISH.findIndex((y) => y.id === sel) ? 1 : -1;
   sel = id; render();
   track("select_content", { content_type: "personality", item_id: id });
+  if (window.FishTalk) window.FishTalk.setPersonality(id);  // changes the character of a running conversation
 }
 function go(step) { const i = FISH.findIndex((x) => x.id === sel); choose(FISH[(i + step + FISH.length) % FISH.length].id); }
 

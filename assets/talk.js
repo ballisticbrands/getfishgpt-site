@@ -4,10 +4,14 @@
 //   server -> browser: audio frames (same framing); 0xFFFD thinking, 0 = your turn (start the mic),
 //                      0xFFFF = conversation over, 0xFFFC + 4 bytes = movement cue (ignored: the photo has no motors)
 // Half duplex like the real fish: the mic is only streamed in "your turn", never while he talks.
-// Public API: window.FishTalk.toggle(personalityId)  (app.js calls it from the talk button).
+// First frame on every connection is a JSON hello {type:"hello", id:"web-<random>", kind:"web", personality, v:1};
+// the id is made once and kept in localStorage. A later {type:"personality", personality} text frame changes the character.
+// Close codes from the server: 4001 busy, 4002 offline, 4003 rate limited (this visitor's talks for the hour used),
+// 4004 daily limit (today's budget spent), 4005 bad hello, 4006 replaced (same id opened elsewhere), 4007 time limit.
+// Public API: window.FishTalk.toggle(personalityId), .setPersonality(id)  (app.js calls them).
 (() => {
   "use strict";
-  const WS_URL_CFG = "";       // site.json FISH_WS_URL; empty = no public server yet
+  const WS_URL_CFG = "wss://fish.getfishgpt.com/fish";       // site.json FISH_WS_URL; empty = no public server yet
   const RATE = 16000, FRAME = 512;            // samples per mic frame, like the firmware
   const CONVO_START = 0xFFFE, CONVO_END = 0xFFFF, THINKING = 0xFFFD, MOVE = 0xFFFC;
   const MAX_SECONDS = 150;                    // our own cap per conversation (the server also has one)
@@ -24,12 +28,30 @@
   const track = (name, p) => { try { window.gtag && window.gtag("event", name, p || {}); } catch (e) {} };
 
   // ---- where the server lives ----
-  function wsUrl(personality) {
+  function fishId() {
+    let id = "";
+    try { id = localStorage.getItem("fishgpt-id") || ""; } catch (e) {}
+    if (!/^web-[a-z0-9]{6,32}$/.test(id)) {
+      const b = new Uint8Array(6); (window.crypto || window.msCrypto).getRandomValues(b);
+      id = "web-" + Array.from(b, (x) => (x % 36).toString(36)).join("");
+      try { localStorage.setItem("fishgpt-id", id); } catch (e) {}
+    }
+    return id;
+  }
+  // what to tell the visitor for each close code from the server (null = no special message)
+  const CLOSE_MSG = {
+    4001: "He's talking to someone else. Try again in a minute.",
+    4003: "You've used your talks with him for now. Come back in a little while.",
+    4004: "He's out of voice for today. Come back tomorrow.",
+    4006: "He's already talking in another tab of yours.",
+    4007: "That's the time limit for the demo. Press to talk again.",
+  };
+  function wsUrl() {
     const q = new URLSearchParams(location.search).get("server");
     let u = q || (WS_URL_CFG.startsWith("__") ? "" : WS_URL_CFG);
     if (!u && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) u = "ws://localhost:8766/fish";  // local testing
     if (!u) return "";
-    return u + (u.includes("?") ? "&" : "?") + "personality=" + encodeURIComponent(personality);  // used when the server supports it
+    return u;
   }
 
   // ---- UI state: idle | connecting | listening | thinking | talking ----
@@ -170,7 +192,7 @@
   const bumpStall = (my) => { clearTimeout(stallTimer); stallTimer = setTimeout(() => finish("He went quiet. Press to try again.", my), STALL_TIMEOUT); };
 
   async function start(personality) {
-    const url = wsUrl(personality);
+    const url = wsUrl();
     if (!url) { setState("idle", IDLE_LABEL, "The fish is offline right now. Come back soon."); return; }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !(window.AudioContext || window.webkitAudioContext) || !window.WebSocket) {
       setState("idle", IDLE_LABEL, "This browser can't do voice chat. Try Chrome, Safari or Firefox on a recent phone or computer."); return;
@@ -198,6 +220,7 @@
     const connTimer = setTimeout(() => { if (!opened && my === session) { stopMic(); try { ws.close(); } catch (e) {} ws = null; session++; idle("The fish is offline right now. Come back soon."); } }, CONNECT_TIMEOUT);
     ws.onopen = () => {
       opened = true; clearTimeout(connTimer);
+      ws.send(JSON.stringify({ type: "hello", id: fishId(), kind: "web", personality, v: 1 }));
       sendMarker(CONVO_START);
       bumpStall(my);
       capTimer = setTimeout(() => { if (my === session) { sendMarker(CONVO_END); finish("That's the time limit for the demo. Press to talk again.", my); } }, MAX_SECONDS * 1000);
@@ -205,8 +228,8 @@
     ws.onclose = (e) => {
       clearTimeout(connTimer);
       if (my !== session) return;
-      if (!opened) { stopMic(); ws = null; session++; idle(e.code === 4001 ? "He's talking to someone else. Try again in a minute." : "The fish is offline right now. Come back soon."); return; }
-      if (e.code === 4001) return finish("He's talking to someone else. Try again in a minute.", my);
+      if (!opened) { stopMic(); ws = null; session++; idle(CLOSE_MSG[e.code] || "The fish is offline right now. Come back soon."); return; }
+      if (CLOSE_MSG[e.code]) return finish(CLOSE_MSG[e.code], my);
       finish(gotAny ? "" : "The fish is offline right now. Come back soon.", my);
     };
     ws.onerror = () => {};
@@ -233,11 +256,17 @@
     if (!rafId) rafId = requestAnimationFrame(animate);
   }
 
+  let current = "big-earl";
+  function setPersonality(id) {                   // the visitor picked another fish while a conversation is running
+    current = id || current;
+    if (open()) ws.send(JSON.stringify({ type: "personality", personality: current }));
+  }
   function toggle(personality) {
     if (state !== "idle") { hangUp(""); return; }
-    start(personality || "big-earl");
+    current = personality || current;
+    start(current);
   }
-  window.FishTalk = { toggle, get state() { return state; } };
+  window.FishTalk = { toggle, setPersonality, get state() { return state; } };
   btn.setAttribute("aria-pressed", "false");
   window.addEventListener("pagehide", () => { if (state !== "idle") hangUp(""); });
 })();
