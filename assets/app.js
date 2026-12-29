@@ -97,7 +97,9 @@ document.addEventListener("touchend", (e) => {
 
 // play button (voice preview) and "Press to talk" (conversation with the fish): not built yet
 // ($("play") preview audio: see assets/preview.js)
-$("talk").onclick = () => { if (window.FishTalk) window.FishTalk.toggle(sel); };  // "PRESS TO TALK": live conversation, see assets/talk.js
+const pressTalk = () => { if (window.FishTalk) window.FishTalk.toggle(sel); };
+$("talk").onclick = pressTalk;
+$("stage").onclick = pressTalk;  // clicking anywhere on the fish does the same  // "PRESS TO TALK": live conversation, see assets/talk.js
 
 // "Order" opens the honest popup: not shipping yet, nothing charged
 const showModal = (on) => { $("scrim").classList.toggle("on", on); $("modal").classList.toggle("on", on); };
