@@ -77,6 +77,14 @@ function render() {
     $("chips").appendChild(b);
     if (x.id === sel) setTimeout(() => b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }), 0);
   }
+  addCreateChip();
+}
+const showCreate = (on) => { $("scrim").classList.toggle("on", on); $("cmodal").classList.toggle("on", on); };
+function addCreateChip() {
+  const b = document.createElement("button");
+  b.className = "chip create"; b.textContent = "✨ Create your own";
+  b.onclick = () => { showCreate(true); track("select_content", { content_type: "create_own", item_id: "create-your-own" }); };
+  $("chips").appendChild(b);
 }
 function choose(id) {
   if (id === sel) return;
@@ -118,8 +126,9 @@ $("order").onclick = () => {
   track("add_to_cart", { items: [{ item_id: "fishgpt", item_name: NAME, item_variant: sel }] }, "AddToCart",
     { content_type: "product", content_ids: ["fishgpt"], content_name: NAME });
 };
-$("scrim").onclick = $("mx").onclick = $("mok").onclick = () => showModal(false);
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") showModal(false); });
+$("scrim").onclick = $("mx").onclick = $("mok").onclick = () => { showModal(false); showCreate(false); };
+$("cx").onclick = $("cok").onclick = () => showCreate(false);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { showModal(false); showCreate(false); } });
 
 document.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
 window.addEventListener("resize", () => { fitName(); });

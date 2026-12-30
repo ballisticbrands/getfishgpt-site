@@ -65,3 +65,8 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)
   .order{max-width:640px;font-size:28px}
 }
 .play.playing svg{margin-left:0}
+
+.chip.create{position:relative;overflow:hidden;color:#4a2a00;background:linear-gradient(120deg,#ffd76a,#ffb347 45%,#ffe9a8 60%,#ffb347);box-shadow:0 0 0 2px #fff6,0 4px 14px #ffb34788}
+.chip.create::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#fffc,transparent);transform:skewX(-20deg);animation:shine 2.6s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.chip.create::after{animation:none}}
