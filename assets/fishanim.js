@@ -49,11 +49,16 @@
     const costumes = {}; let costume = null;
     function setCostume(id, url) {
       if (!id) { costume = null; key = ""; return; }
-      if (!costumes[id]) { const i = new Image(); i.onload = () => { key = ""; }; i.src = url; costumes[id] = i; }
+      if (!costumes[id]) {
+        const mk = (u) => { const i = new Image(); i.onload = () => { key = ""; }; i.src = u; return i; };
+        costumes[id] = { side: mk(url) };   // side-view art, shown only while the fish rests in profile
+      }
       costume = id; key = "";
     }
     function drawCostume(head) {
-      const img = costume && costumes[costume]; if (!img || !img.complete || !img.naturalWidth) return;
+      const set = costume && costumes[costume]; if (!set) return;
+      if (S.headOut || S.headPos > 0.02) return;           // costume is hidden while he talks (head out), back once he rests in profile
+      const img = set.side; if (!img.complete || !img.naturalWidth) return;
       const b = POSE[head] || POSE.P0, a = (ADJ[costume] && ADJ[costume][head]) || [0, 0, 0, 0];
       ctx.save(); ctx.translate(b[0] + a[0] - X0, b[1] + a[1] - Y0); ctx.rotate((b[3] + a[3]) * Math.PI / 180); ctx.scale(b[2] + a[2], b[2] + a[2]); ctx.translate(-146, -164);
       ctx.drawImage(img, 0, 0, 1000, 600); ctx.restore();
@@ -118,7 +123,8 @@
       else head = MOUTH[S.mouthLevel];
       const tail = TAIL_WAG[S.tailPose];
       if (S.forceHead) head = S.forceHead;
-      const k = head + "|" + tail + "|" + costume;
+      const cv = !(S.headOut || S.headPos > 0.02);
+      const k = head + "|" + tail + "|" + costume + "|" + cv;
       if (k !== key) { key = k;
         og.clearRect(0, 0, W, H); og.globalCompositeOperation = "source-over";
         og.drawImage(base, 0, 0); og.drawImage(headImg[head], 0, 0); og.drawImage(tailImg[tail], 930, 0);

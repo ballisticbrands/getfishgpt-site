@@ -4,8 +4,8 @@
   let want = window.costumeId || null, fishRef = null;
   const costumeUrl = (id) => "assets/overlays/" + id + ".svg";
   window.onCostume = (id) => { want = id; if (fishRef) fishRef.setCostume(id, id && costumeUrl(id)); };
-  FishAnim.create(c, { dir: "assets/fishanim/", idleInterlude: true, gain: 1.6 }).then((fish) => {
-    fishRef = fish; if (want) fish.setCostume(want, costumeUrl(want));
+  FishAnim.create(c, { dir: "assets/fishanim/", idleInterlude: false, gain: 1.6 }).then((fish) => {
+    fishRef = fish; window.fishAnim = fish; if (want) fish.setCostume(want, costumeUrl(want));
     let cur = null, was = "idle";
     (function tick() {
       const L = window.FishLive, T = window.FishTalk;
