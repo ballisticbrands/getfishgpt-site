@@ -7,8 +7,7 @@ html,body{margin:0;min-height:100%;color:var(--ink);font-family:-apple-system,"S
     linear-gradient(180deg,#d4f1fb 0%,#a9dcf0 45%,#6fbfe3 100%) fixed}
 main{overflow-x:clip;max-width:520px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 20px 200px;display:flex;flex-direction:column}
 /* phone: fish, talk button and the personality buttons come first; the description sits below them */
-.fishcol{order:1}.chips{order:2}.tagline{order:3}.desc{order:4}.fine{order:5}
-main>h2{display:none}
+.fishcol{order:1}main>h2{order:2;margin:14px 0 2px;text-align:center}.chips{order:3}.tagline{order:4}.desc{order:5}.fine{order:6}
 h1{font-size:56px;line-height:1.02;margin:6px 0 2px;order:0;text-align:center;letter-spacing:-.02em;white-space:nowrap}
 .stage{position:relative;width:100%;overflow-x:clip;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #fish{display:block;width:100%;height:auto}
@@ -50,7 +49,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)
 @media (min-width:900px){
   main{max-width:1360px;padding:36px 48px 140px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:48px;align-content:start}
   main>*{grid-column:2}
-  main>h2{display:block}
+  main>h2{order:0;text-align:left;margin:26px 0 10px}
   main .fishcol,main .chips,main .tagline,main .desc,main .fine{order:0}
   .fishcol{grid-column:1;grid-row:1/span 8;max-width:none;align-self:center;margin:0}
   .stage{max-width:none}
