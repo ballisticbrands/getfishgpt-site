@@ -31,7 +31,8 @@
     const mBase = rest[13], mHead = {}, mTail = {};
     ["P0", "P1", "P2", "X1", "X2", "X3", "H", "H2b", "H2"].forEach((k, i) => (mHead[k] = rest[14 + i]));
     ["Tmid", "Tup", "T2", "Tdn"].forEach((k, i) => (mTail[k] = rest[23 + i]));
-    canvas.width = W; canvas.height = H;
+    const X0 = 30, Y0 = 48, CW = 1150, CH = 596;      // visible crop: tight around plaque + fish so it fills the stage
+    canvas.width = CW; canvas.height = CH;
     const ctx = canvas.getContext("2d");
     const mk = document.createElement("canvas"); mk.width = W; mk.height = H; const mg = mk.getContext("2d");
     const off = document.createElement("canvas"); off.width = W; off.height = H; const og = off.getContext("2d");
@@ -39,7 +40,7 @@
     // ---------- state (names follow BBA) ----------
     const S = { headOut: false, forced: false, talkUntil: 0, headPos: 0 /* 0 = in/profile .. 1 = out/facing */, tailPose: 0 /* index into TAIL_WAG, 0 = rest */,
       mouthOpenUntil: 0, lastFlap: 0, mouthLevel: 0, talking: false, wagTimer: null, interludeBusy: false, lastActive: performance.now(),
-      nextInterlude: performance.now() + rnd(4000, 8000), idleInterlude: opts.idleInterlude !== false, log: opts.log || (() => {}) };
+      suppress: false, nextInterlude: performance.now() + 1200, idleInterlude: opts.idleInterlude !== false, log: opts.log || (() => {}) };
     const now = () => performance.now() / 1000;
 
     // BBA movements.py move_head(): head swings out over ~0.5 s (80% power, then 100%) / back in
@@ -53,13 +54,13 @@
     }
     // BBA movements.py _interlude_routine(): head in, 1-3 tail flaps, then (90 %) head out for 5 s, then back
     async function interlude() {
-      if (S.interludeBusy || S.talking) return; S.interludeBusy = true; S.log("interlude");
+      if (S.interludeBusy || S.talking || S.suppress) return; S.interludeBusy = true; S.log("interlude");
       const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       try {
-        headOut(false); await sleep(rnd(200, 2000));
-        for (let n = Math.floor(rnd(1, 4)); n > 0; n--) { tailFlap(0.3); await sleep(rnd(250, 900) + 300); }
-        if (Math.random() < 0.9) { headOut(true); await sleep(5000); headOut(false); }
-      } finally { S.interludeBusy = false; S.nextInterlude = performance.now() + rnd(4000, 8000); }
+        headOut(false);
+        for (let n = Math.floor(rnd(1, 3)); n > 0; n--) { tailFlap(0.3); await sleep(rnd(250, 900) + 300); }
+        if (!S.suppress) { headOut(true); await sleep(rnd(2500, 4000)); if (!S.suppress) headOut(false); }
+      } finally { S.interludeBusy = false; S.nextInterlude = performance.now() + rnd(2500, 5000); }
     }
     // BBA movements.py flap_from_pcm_chunk(): `rms` on the int16 scale (0..32768), one call per 40 ms chunk
     function flapFromRms(rms) {
@@ -101,15 +102,15 @@
         og.drawImage(base, 0, 0); og.drawImage(headImg[head], 0, 0); og.drawImage(tailImg[tail], 930, 0);
         mg.clearRect(0, 0, W, H); mg.drawImage(mBase, 0, 0); mg.drawImage(mHead[head], 0, 0); mg.drawImage(mTail[tail], 930, 0);
         og.globalCompositeOperation = "destination-in"; og.drawImage(mk, 0, 0); og.globalCompositeOperation = "source-over";
-        ctx.clearRect(0, 0, W, H); ctx.drawImage(off, 0, 0); }
+        ctx.clearRect(0, 0, CW, CH); ctx.drawImage(off, -X0, -Y0); }
     }
     function frame() {
       sampleAudio();
-      if (S.idleInterlude && performance.now() > S.nextInterlude && !S.talking && !S.interludeBusy && performance.now() - S.lastActive > 3000) interlude();
+      if (S.idleInterlude && performance.now() > S.nextInterlude && !S.talking && !S.suppress && !S.interludeBusy && performance.now() - S.lastActive > 1500) interlude();
       render(); requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
-    return { listen, headOut, tailFlap, interlude, flapFromRms, state: S };
+    return { suppress: (b) => { S.suppress = !!b; }, listen, headOut, tailFlap, interlude, flapFromRms, state: S };
   }
   window.FishAnim = { create };
 })();

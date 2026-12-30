@@ -30,6 +30,11 @@
   capEl.id = "livecaption";
   capEl.style.cssText = "margin:2px auto 0;min-height:1.2em;max-width:34em;text-align:center;font-size:.9rem;font-style:italic;line-height:1.35;opacity:0;transition:opacity .6s";
   msgEl.insertAdjacentElement("afterend", capEl);
+  const youEl = document.createElement("p");   // what the visitor said (shown above the fish's reply)
+  youEl.id = "liveyou";
+  youEl.style.cssText = "margin:2px auto 0;min-height:1.2em;max-width:34em;text-align:center;font-size:.9rem;line-height:1.35;opacity:0;transition:opacity .6s";
+  msgEl.insertAdjacentElement("afterend", youEl);
+  let youText = "", youTimer = 0;
   const fishcol = stage.parentElement;
   if (getComputedStyle(fishcol).position === "static") fishcol.style.position = "relative";
   const toasts = document.createElement("div");  // tool results ("Kitchen lights turned on")
@@ -84,6 +89,12 @@
   // ---- caption, toasts, mood ----
   let capText = "", capRole = "", capTimer = 0, thinkTimer = 0;
   function caption(role, delta) {
+    if (role === "user") {
+      if (capRole !== "user") youText = "";
+      youText = (youText + delta).slice(-160);
+      youEl.textContent = "You: " + youText.trim(); youEl.style.opacity = "0.7";
+      clearTimeout(youTimer); youTimer = setTimeout(() => { youEl.style.opacity = "0"; }, 10000);
+    }
     if (role === "fish") {
       if (capRole !== "fish") capText = "";
       capText = (capText + delta).slice(-160);
@@ -108,7 +119,7 @@
   }
   function clearUi() {
     clearTimeout(capTimer); clearTimeout(thinkTimer);
-    capEl.style.opacity = "0"; capText = ""; capRole = "";
+    capEl.style.opacity = "0"; capText = ""; capRole = ""; clearTimeout(youTimer); youEl.style.opacity = "0"; youText = "";
     toasts.textContent = ""; mood("");
   }
 

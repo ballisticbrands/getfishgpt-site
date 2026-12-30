@@ -10,7 +10,8 @@
       if (m && !m.analyser) cur = null;               // analyser appears once audio starts: retry
       const st = m ? m.state : "idle";
       if (st !== was) {
-        fish.headOut(st === "talking" || st === "thinking");
+        const busy = st === "talking" || st === "thinking";
+        fish.suppress(busy); fish.headOut(busy);
         if (st === "thinking") fish.tailFlap(0.35);
         was = st;
       }
