@@ -45,24 +45,38 @@
   <div class="box">
     <button class="x" type="button" id="mx" aria-label="Close">×</button>
     <div style="font-size:3rem">🐟</div>
-    <h2 id="mh">You're early! He's not shipping yet.</h2>
-    <p>The first batch of FishGPT is still in production and ships <b>spring 2027</b> (not in time for Christmas). We haven't opened payments, so <b>you have not been charged</b>.</p>
-    <button class="ok" type="button" id="mok">Got it</button>
+    <h2 id="mh" class="bigdate">FishGPT will be available for order on <span id="odate">soon</span></h2>
+    <p>Leave your email and we'll remind you once it's available.</p>
+    <p class="deal"><b>17% off:</b> leave your email now and get a coupon, so it's <b>$83 instead of $99</b>.</p>
+    <form class="sf" data-source="order" novalidate>
+      <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-label="Email address">
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="ok" type="submit">Remind me + get 17% off</button>
+      <p class="fine2 msg" role="status"></p>
+    </form>
+    <p class="fine2">No payment now, you have not been charged. We'll only email you about FishGPT (the reminder and your coupon). Unsubscribe any time.</p>
   </div>
 </div>
-<script>window.NO_OVERLAYS=true</script>
 <div class="modal" id="cmodal" role="dialog" aria-modal="true" aria-labelledby="ch">
   <div class="box">
     <button class="x" type="button" id="cx" aria-label="Close">×</button>
     <div style="font-size:3rem">✨</div>
     <h2 id="ch">Create your own fish: coming soon</h2>
-    <p>Soon you'll be able to design your own personality, voice and backstory for FishGPT. Not available yet, and nothing is collected on this page.</p>
-    <button class="ok" type="button" id="cok">Got it</button>
+    <p>Soon you'll be able to design your own personality, voice and backstory for FishGPT. Leave your email and we'll tell you when it's ready.</p>
+    <form class="sf" data-source="create" novalidate>
+      <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-label="Email address">
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="ok" type="submit">Notify me</button>
+      <p class="fine2 msg" role="status"></p>
+    </form>
+    <p class="fine2">We'll only email you about this. Unsubscribe any time.</p>
   </div>
 </div>
 <script src="assets/track.js"></script>
 <script src="assets/talk.js"></script>
 <script src="assets/live.js"></script>
+<script>window.SIGNUP_URL="https://script.google.com/macros/s/AKfycby74pb9Rs3GJhWX0tmL0yFeH1ynKbmWqEYMueqCJp7UBgf-Th93a_9UNzpXvBe14Y_q/exec";window.ORDER_OPENS="2027-01-08";</script>
+<script src="assets/signup.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/fishanim.js"></script>
 <script src="assets/v2.js"></script>

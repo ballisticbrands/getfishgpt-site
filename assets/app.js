@@ -126,8 +126,8 @@ $("order").onclick = () => {
   track("add_to_cart", { items: [{ item_id: "fishgpt", item_name: NAME, item_variant: sel }] }, "AddToCart",
     { content_type: "product", content_ids: ["fishgpt"], content_name: NAME });
 };
-$("scrim").onclick = $("mx").onclick = $("mok").onclick = () => { showModal(false); showCreate(false); };
-$("cx").onclick = $("cok").onclick = () => showCreate(false);
+$("scrim").onclick = $("mx").onclick = () => { showModal(false); showCreate(false); };
+$("cx").onclick = () => showCreate(false);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { showModal(false); showCreate(false); } });
 
 document.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
