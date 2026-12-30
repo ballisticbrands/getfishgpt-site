@@ -21,35 +21,29 @@
     const articulation = opts.articulation == null ? 5 : opts.articulation;   // BBA MOUTH_ARTICULATION 0..10
     const [base, ...rest] = await Promise.all([load(dir + "base.webp"),
       ...["P0", "P1", "P2", "X1", "X2", "X3", "H", "H2b", "H2"].map((k) => load(dir + "head_" + k + ".webp")),
-      ...["Tmid", "Tup", "T2", "Tdn"].map((k) => load(dir + "tail_" + k + ".webp"))]);
+      ...["Tmid", "Tup", "T2", "Tdn"].map((k) => load(dir + "tail_" + k + ".webp")),
+      load(dir + "mask_base.webp"),
+      ...["P0", "P1", "P2", "X1", "X2", "X3", "H", "H2b", "H2"].map((k) => load(dir + "mask_head_" + k + ".webp")),
+      ...["Tmid", "Tup", "T2", "Tdn"].map((k) => load(dir + "mask_tail_" + k + ".webp"))]);
     const headImg = {}, tailImg = {};
     ["P0", "P1", "P2", "X1", "X2", "X3", "H", "H2b", "H2"].forEach((k, i) => (headImg[k] = rest[i]));
     ["Tmid", "Tup", "T2", "Tdn"].forEach((k, i) => (tailImg[k] = rest[9 + i]));
+    const mBase = rest[13], mHead = {}, mTail = {};
+    ["P0", "P1", "P2", "X1", "X2", "X3", "H", "H2b", "H2"].forEach((k, i) => (mHead[k] = rest[14 + i]));
+    ["Tmid", "Tup", "T2", "Tdn"].forEach((k, i) => (mTail[k] = rest[23 + i]));
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext("2d");
-    // page-wall backdrop: bilinear blend of the four corner colours of the video wall
-    const bg = document.createElement("canvas"); bg.width = W; bg.height = H;
-    { const g = bg.getContext("2d"), d = g.createImageData(W, H);
-      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const u = x / (W - 1), v = y / (H - 1), o = (y * W + x) * 4;
-        for (let c = 0; c < 3; c++) d.data[o + c] = (CORNERS.tl[c] * (1 - u) + CORNERS.tr[c] * u) * (1 - v) + (CORNERS.bl[c] * (1 - u) + CORNERS.br[c] * u) * v;
-        d.data[o + 3] = 255; }
-      g.putImageData(d, 0, 0); }
-    // edge fade mask (so the crop melts into the wall colour)
-    const mask = document.createElement("canvas"); mask.width = W; mask.height = H;
-    { const g = mask.getContext("2d"), d = g.createImageData(W, H), F = 34;
-      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const e = Math.min(x, W - 1 - x, y, H - 1 - y), o = (y * W + x) * 4;
-        d.data[o] = d.data[o + 1] = d.data[o + 2] = 255; d.data[o + 3] = 255 * Math.min(1, e / F); }
-      g.putImageData(d, 0, 0); }
+    const mk = document.createElement("canvas"); mk.width = W; mk.height = H; const mg = mk.getContext("2d");
     const off = document.createElement("canvas"); off.width = W; off.height = H; const og = off.getContext("2d");
 
     // ---------- state (names follow BBA) ----------
-    const S = { headOut: false, headPos: 0 /* 0 = in/profile .. 1 = out/facing */, tailPose: 0 /* index into TAIL_WAG, 0 = rest */,
+    const S = { headOut: false, forced: false, talkUntil: 0, headPos: 0 /* 0 = in/profile .. 1 = out/facing */, tailPose: 0 /* index into TAIL_WAG, 0 = rest */,
       mouthOpenUntil: 0, lastFlap: 0, mouthLevel: 0, talking: false, wagTimer: null, interludeBusy: false, lastActive: performance.now(),
       nextInterlude: performance.now() + rnd(4000, 8000), idleInterlude: opts.idleInterlude !== false, log: opts.log || (() => {}) };
     const now = () => performance.now() / 1000;
 
     // BBA movements.py move_head(): head swings out over ~0.5 s (80% power, then 100%) / back in
-    function headOut(on) { S.headOut = !!on; S.log(on ? "head OUT" : "head in"); }
+    function headOut(on) { S.forced = !!on; S.log(on ? "head OUT" : "head in"); }
     // BBA move_tail(duration): one tail flap
     function tailFlap(duration) {
       if (S.wagTimer) return;
@@ -76,7 +70,7 @@
       const speed = Math.min(100, Math.max(25, interp(norm, [0.005, 0.15], [25, 100])));
       let dur = Math.min(CHUNK_MS, Math.max(15, interp(norm, [0.005, 0.15], [15, 70]))) / 1000;
       dur *= 1 + Math.min(10, Math.max(0, articulation)) * 0.5;                    // _articulation_level_to_multiplier
-      S.lastFlap = t; S.mouthOpenUntil = t + dur; S.mouthLevel = speed >= 62 ? 2 : 1;
+      S.lastFlap = t; S.mouthOpenUntil = t + dur; S.talkUntil = t + 1.2; S.mouthLevel = speed >= 62 ? 2 : 1;
       S.lastActive = performance.now();
     }
 
@@ -95,7 +89,7 @@
     let key = "";
     function render() {
       // head pose follows headOut with a ~0.5 s ramp
-      const target = S.headOut ? 1 : 0; S.headPos += Math.sign(target - S.headPos) * Math.min(Math.abs(target - S.headPos), 1 / 30);
+      S.headOut = S.forced || now() < S.talkUntil; const target = S.headOut ? 1 : 0; S.headPos += Math.sign(target - S.headPos) * Math.min(Math.abs(target - S.headPos), 1 / 30);
       let head = "P0";
       if (S.headPos >= 0.999) head = HMOUTH[S.mouthLevel];
       else if (S.headPos > 0.04) head = HEAD_SEQ[Math.min(HEAD_SEQ.length - 2, Math.round(S.headPos * (HEAD_SEQ.length - 1)))];
@@ -105,8 +99,9 @@
       if (k !== key) { key = k;
         og.clearRect(0, 0, W, H); og.globalCompositeOperation = "source-over";
         og.drawImage(base, 0, 0); og.drawImage(headImg[head], 0, 0); og.drawImage(tailImg[tail], 930, 0);
-        og.globalCompositeOperation = "destination-in"; og.drawImage(mask, 0, 0); og.globalCompositeOperation = "source-over";
-        ctx.drawImage(bg, 0, 0); ctx.drawImage(off, 0, 0); }
+        mg.clearRect(0, 0, W, H); mg.drawImage(mBase, 0, 0); mg.drawImage(mHead[head], 0, 0); mg.drawImage(mTail[tail], 930, 0);
+        og.globalCompositeOperation = "destination-in"; og.drawImage(mk, 0, 0); og.globalCompositeOperation = "source-over";
+        ctx.clearRect(0, 0, W, H); ctx.drawImage(off, 0, 0); }
     }
     function frame() {
       sampleAudio();
