@@ -31,6 +31,7 @@ const FISH = [
   "description": "Santa Claus, downloaded into a fish. Jolly, a little posh, and very serious about the naughty list."
  }
 ];
+const COSTUMES = new Set(["chad-thunderfin", "donald-j-trout", "king-leonibass", "salmon-claus"]);
 const OVERLAYS = window.NO_OVERLAYS ? new Set() : new Set(["chad-thunderfin", "donald-j-trout", "king-leonibass", "salmon-claus"]);
 const NAME = "FishGPT";
 const track = window.track || (() => {});  // assets/track.js (buffered GA4 + Meta)
@@ -69,6 +70,7 @@ function render() {
   $("name").textContent = p.name; fitName();
   $("tagline").textContent = p.tagline; $("desc").textContent = p.description;
   setOverlay(sel, !first, ovDir); first = false;
+  window.costumeId = COSTUMES.has(sel) ? sel : null; if (window.onCostume) window.onCostume(window.costumeId);
   $("chips").innerHTML = "";
   for (const x of FISH) {
     const b = document.createElement("button");

@@ -9,6 +9,13 @@
   const TAIL_WAG = ["Tmid", "Tup", "T2", "Tup", "Tmid", "Tdn", "Tmid"];   // one tail flap, as a pose sequence
   const MOUTH = ["P0", "P1", "P2"];                          // profile pose: closed / slightly open / wide open
   const HMOUTH = ["H", "H2b", "H2"];                         // head-out pose: closed / half open / wide open (real talking frames)
+  // costume pose per head variant: where the photo-space eye (146,164) lands in the 1200x670 frame, plus scale/rotation (deg)
+  const POSE = { P0: [190, 212, 1.10, 0], P1: [190, 212, 1.10, 0], P2: [190, 212, 1.10, 0], X2: [318, 197, 1.15, -6], X3: [452, 195, 1.2, -10],
+    X1: [533, 197, 1.25, -14], H: [557, 187, 1.3, -16], H2b: [553, 190, 1.3, -16], H2: [550, 193, 1.3, -16] };
+  // per-costume nudge on top of POSE: [dx, dy (frame px), dscale, drot]. Hats/hair/helmets sit on the crown, which is left of the eye once the head faces us.
+  const HAT = { P0: [0, 0, 0, 0], P1: [0, 0, 0, 0], P2: [0, 0, 0, 0], X2: [-40, 25, -0.1, 2], X3: [-80, 40, -0.15, 4],
+    X1: [-120, 50, -0.2, 6], H: [-140, 60, -0.25, 8], H2b: [-140, 60, -0.25, 8], H2: [-140, 60, -0.25, 8] };
+  const ADJ = { "salmon-claus": HAT, "donald-j-trout": HAT, "king-leonibass": HAT };
   const CORNERS = { tl: [187, 176, 167], tr: [202, 197, 194], bl: [157, 147, 141], br: [181, 177, 173] };
 
   function load(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
@@ -31,11 +38,26 @@
     const mBase = rest[13], mHead = {}, mTail = {};
     ["P0", "P1", "P2", "X1", "X2", "X3", "H", "H2b", "H2"].forEach((k, i) => (mHead[k] = rest[14 + i]));
     ["Tmid", "Tup", "T2", "Tdn"].forEach((k, i) => (mTail[k] = rest[23 + i]));
-    const X0 = 30, Y0 = 48, CW = 1150, CH = 596;      // visible crop: tight around plaque + fish so it fills the stage
+    const X0 = 30, Y0 = 0, CW = 1150, CH = 644;      // visible crop: tight around plaque + fish so it fills the stage
     canvas.width = CW; canvas.height = CH;
     const ctx = canvas.getContext("2d");
     const mk = document.createElement("canvas"); mk.width = W; mk.height = H; const mg = mk.getContext("2d");
     const off = document.createElement("canvas"); off.width = W; off.height = H; const og = off.getContext("2d");
+
+    let key = "";
+    // ---------- costume (personality overlay SVGs drawn in the old photo's 1000x600 space, placed per head pose) ----------
+    const costumes = {}; let costume = null;
+    function setCostume(id, url) {
+      if (!id) { costume = null; key = ""; return; }
+      if (!costumes[id]) { const i = new Image(); i.onload = () => { key = ""; }; i.src = url; costumes[id] = i; }
+      costume = id; key = "";
+    }
+    function drawCostume(head) {
+      const img = costume && costumes[costume]; if (!img || !img.complete || !img.naturalWidth) return;
+      const b = POSE[head] || POSE.P0, a = (ADJ[costume] && ADJ[costume][head]) || [0, 0, 0, 0];
+      ctx.save(); ctx.translate(b[0] + a[0] - X0, b[1] + a[1] - Y0); ctx.rotate((b[3] + a[3]) * Math.PI / 180); ctx.scale(b[2] + a[2], b[2] + a[2]); ctx.translate(-146, -164);
+      ctx.drawImage(img, 0, 0, 1000, 600); ctx.restore();
+    }
 
     // ---------- state (names follow BBA) ----------
     const S = { headOut: false, forced: false, talkUntil: 0, headPos: 0 /* 0 = in/profile .. 1 = out/facing */, tailPose: 0 /* index into TAIL_WAG, 0 = rest */,
@@ -87,7 +109,6 @@
     const t_now = now;
 
     // ---------- render ----------
-    let key = "";
     function render() {
       // head pose follows headOut with a ~0.5 s ramp
       S.headOut = S.forced || now() < S.talkUntil; const target = S.headOut ? 1 : 0; S.headPos += Math.sign(target - S.headPos) * Math.min(Math.abs(target - S.headPos), 1 / 30);
@@ -96,13 +117,14 @@
       else if (S.headPos > 0.04) head = HEAD_SEQ[Math.min(HEAD_SEQ.length - 2, Math.round(S.headPos * (HEAD_SEQ.length - 1)))];
       else head = MOUTH[S.mouthLevel];
       const tail = TAIL_WAG[S.tailPose];
-      const k = head + "|" + tail;
+      if (S.forceHead) head = S.forceHead;
+      const k = head + "|" + tail + "|" + costume;
       if (k !== key) { key = k;
         og.clearRect(0, 0, W, H); og.globalCompositeOperation = "source-over";
         og.drawImage(base, 0, 0); og.drawImage(headImg[head], 0, 0); og.drawImage(tailImg[tail], 930, 0);
         mg.clearRect(0, 0, W, H); mg.drawImage(mBase, 0, 0); mg.drawImage(mHead[head], 0, 0); mg.drawImage(mTail[tail], 930, 0);
         og.globalCompositeOperation = "destination-in"; og.drawImage(mk, 0, 0); og.globalCompositeOperation = "source-over";
-        ctx.clearRect(0, 0, CW, CH); ctx.drawImage(off, -X0, -Y0); }
+        ctx.clearRect(0, 0, CW, CH); ctx.drawImage(off, -X0, -Y0); drawCostume(head); }
     }
     function frame() {
       sampleAudio();
@@ -110,7 +132,7 @@
       render(); requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
-    return { suppress: (b) => { S.suppress = !!b; }, listen, headOut, tailFlap, interlude, flapFromRms, state: S };
+    return { setCostume, forceHead: (k) => { S.forceHead = k; key = ""; }, suppress: (b) => { S.suppress = !!b; }, listen, headOut, tailFlap, interlude, flapFromRms, state: S };
   }
   window.FishAnim = { create };
 })();
