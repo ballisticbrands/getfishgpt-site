@@ -83,7 +83,10 @@ function choose(id) {
   ovDir = FISH.findIndex((y) => y.id === id) > FISH.findIndex((y) => y.id === sel) ? 1 : -1;
   sel = id; render();
   track("select_content", { content_type: "personality", item_id: id });
-  if (window.FishTalk) window.FishTalk.setPersonality(id);  // changes the character of a running conversation
+  // a running conversation: live mode (salmon-claus) ends if you switch to another fish, and a classic one ends if you switch to the live fish
+  if (window.FishLive && window.FishLive.state !== "idle" && !window.FishLive.handles(id)) window.FishLive.stop();
+  else if (window.FishTalk && window.FishLive && window.FishLive.handles(id) && window.FishTalk.state !== "idle") window.FishTalk.toggle(id);
+  else if (window.FishTalk && !(window.FishLive && window.FishLive.state !== "idle")) window.FishTalk.setPersonality(id);  // changes the character of a running conversation
 }
 function go(step) { const i = FISH.findIndex((x) => x.id === sel); choose(FISH[(i + step + FISH.length) % FISH.length].id); }
 
@@ -97,7 +100,14 @@ document.addEventListener("touchend", (e) => {
 
 // play button (voice preview) and "Press to talk" (conversation with the fish): not built yet
 // ($("play") preview audio: see assets/preview.js)
-const pressTalk = () => { if (window.FishTalk) window.FishTalk.toggle(sel); };
+// salmon-claus uses the live (full-duplex) client, assets/live.js; every other fish the classic one, assets/talk.js. A running conversation is always ended by its own client.
+const pressTalk = () => {
+  const L = window.FishLive, T = window.FishTalk;
+  if (L && L.state !== "idle") return L.toggle(sel);
+  if (T && T.state !== "idle") return T.toggle(sel);
+  if (L && L.handles(sel)) return L.toggle(sel);
+  if (T) T.toggle(sel);
+};
 $("talk").onclick = pressTalk;
 $("stage").onclick = pressTalk;  // clicking anywhere on the fish does the same  // "PRESS TO TALK": live conversation, see assets/talk.js
 
