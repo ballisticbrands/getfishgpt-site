@@ -299,6 +299,6 @@
     if (state !== "idle") { hangUp(""); return; }
     start(personality || "salmon-claus");
   }
-  window.FishLive = { toggle, stop: () => { if (state !== "idle") hangUp(""); }, handles: (id) => LIVE_IDS.has(id), get state() { return state; } };
+  window.FishLive = { toggle, stop: () => { if (state !== "idle") hangUp(""); }, handles: (id) => LIVE_IDS.has(id), get state() { return state; }, get analyser() { return analyser; } };
   window.addEventListener("pagehide", () => { if (state !== "idle") hangUp(""); });
 })();

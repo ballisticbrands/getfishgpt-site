@@ -1,0 +1,20 @@
+// /v2: the animated fish (real frames, Billy-B-Assistant movement logic) driven by whichever voice client is running.
+(() => {
+  const c = document.getElementById("fish");
+  FishAnim.create(c, { dir: "../assets/fishanim/", idleInterlude: true, gain: 1.6 }).then((fish) => {
+    let cur = null, was = "idle";
+    (function tick() {
+      const L = window.FishLive, T = window.FishTalk;
+      const m = L && L.state !== "idle" ? L : T && T.state !== "idle" ? T : null;
+      if (m !== cur) { cur = m; if (m && m.analyser) fish.listen(m.analyser); }
+      if (m && !m.analyser) cur = null;               // analyser appears once audio starts: retry
+      const st = m ? m.state : "idle";
+      if (st !== was) {
+        fish.headOut(st === "talking" || st === "thinking");
+        if (st === "thinking") fish.tailFlap(0.35);
+        was = st;
+      }
+      requestAnimationFrame(tick);
+    })();
+  }).catch((e) => console.error("fish animation failed", e));
+})();

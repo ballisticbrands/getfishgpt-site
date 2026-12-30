@@ -266,7 +266,7 @@
     current = personality || current;
     start(current);
   }
-  window.FishTalk = { toggle, setPersonality, get state() { return state; } };
+  window.FishTalk = { toggle, setPersonality, get state() { return state; }, get analyser() { return analyser; } };
   btn.setAttribute("aria-pressed", "false");
   window.addEventListener("pagehide", () => { if (state !== "idle") hangUp(""); });
 })();

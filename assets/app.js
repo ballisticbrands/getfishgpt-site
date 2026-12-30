@@ -31,7 +31,7 @@ const FISH = [
   "description": "Santa Claus, downloaded into a fish. Jolly, a little posh, and very serious about the naughty list."
  }
 ];
-const OVERLAYS = new Set(["chad-thunderfin", "donald-j-trout", "king-leonibass", "salmon-claus"]);
+const OVERLAYS = window.NO_OVERLAYS ? new Set() : new Set(["chad-thunderfin", "donald-j-trout", "king-leonibass", "salmon-claus"]);
 const NAME = "FishGPT";
 const track = window.track || (() => {});  // assets/track.js (buffered GA4 + Meta)
 const $ = (id) => document.getElementById(id);
