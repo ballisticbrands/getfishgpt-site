@@ -14,6 +14,40 @@
   w.dataLayer = w.dataLayer || [];
   w.gtag = w.gtag || function () { w.dataLayer.push(arguments); };
 
+  // ---- our own browsers: no analytics at all (same switch as WaitHowMuch) ----
+  // getfishgpt.com/?internal=1 -> this browser is excluded and remembered (localStorage, per browser and device);
+  // ?internal=0 -> counted again; ?internal=auto -> forget. With nothing stored, any host that isn't production
+  // (localhost previews) is excluded. Excluded = no GA4, no Clarity, no Meta pixel is loaded, so nothing is sent.
+  // Why not GA4's IP-based "internal traffic" rule: a home IP rotates and the rule silently stops matching.
+  function isInternal() {
+    var KEY = "fishgpt_internal", PROD = { "getfishgpt.com": 1, "www.getfishgpt.com": 1 };
+    var st; try { st = w.localStorage; } catch (e) {}
+    var q = new URLSearchParams(location.search).get("internal");
+    if (q !== null) {
+      try { if (q === "auto") st.removeItem(KEY); else st.setItem(KEY, q === "0" || q === "false" ? "0" : "1"); } catch (e) {}
+      if (q !== "auto") return !(q === "0" || q === "false");
+    } else {
+      var v; try { v = st && st.getItem(KEY); } catch (e) {}
+      if (v === "1") return true;
+      if (v === "0") return false;
+    }
+    return !PROD[location.hostname];
+  }
+  if (isInternal()) {
+    console.info("[fishgpt] analytics DISABLED for this browser (getfishgpt.com/?internal=0 to undo)");
+    w.track = function () {};
+    var showBadge = function () {
+      var b = d.createElement("div");
+      b.textContent = "analytics off";
+      b.title = "Your visits aren't counted. Open getfishgpt.com/?internal=0 to undo.";
+      b.style.cssText = "position:fixed;right:10px;bottom:10px;z-index:99;padding:3px 9px;border-radius:9px;" +
+        "background:rgba(11,58,82,.75);color:#fff;font:12px system-ui;pointer-events:none";
+      d.body.appendChild(b);
+    };
+    if (d.body) showBadge(); else d.addEventListener("DOMContentLoaded", showBadge);
+    return;
+  }
+
   function addScript(src) {
     var s = d.createElement("script"); s.async = true; s.src = src; d.head.appendChild(s);
   }
