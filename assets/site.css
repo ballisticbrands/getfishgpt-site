@@ -75,3 +75,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)
 .sf{margin-top:10px}.sf input[type=email]{width:100%;box-sizing:border-box;font-size:17px;padding:13px 14px;border:2px solid #b9d3df;border-radius:12px}
 .sf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .fine2{font-size:13px!important;color:var(--dim);line-height:1.35}.msg{min-height:1.2em;color:#0b3a52}.msg.err{color:#b00020}
+
+/* costumes (DOM overlays that slide in/out when you change personality): the SVG's 1000x600 photo space is placed onto the canvas fish's profile pose */
+.ov{inset:auto;left:-0.05%;top:4.9%;width:95.65%;height:102.5%;transition:transform .55s linear,opacity .15s}
+.stage.fishout .ov{opacity:0}
