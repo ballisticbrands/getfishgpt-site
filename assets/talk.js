@@ -6,7 +6,7 @@
 // Half duplex like the real fish: the mic is only streamed in "your turn", never while he talks.
 // First frame on every connection is a JSON hello {type:"hello", id:"web-<random>", kind:"web", personality, v:1};
 // the id is made once and kept in localStorage. A later {type:"personality", personality} text frame changes the character.
-// Close codes from the server: 4001 busy, 4002 offline, 4003 rate limited (this visitor's talks for the hour used),
+// Close codes from the server: 4001 busy, 4002 offline, 4003 rate limited (this visitor's hourly budget used; reason "rate limited;retry=<secs>" -> come-back popup),
 // 4004 daily limit (today's budget spent), 4005 bad hello, 4006 replaced (same id opened elsewhere), 4007 time limit.
 // Public API: window.FishTalk.toggle(personalityId), .setPersonality(id)  (app.js calls them).
 (() => {
@@ -46,6 +46,40 @@
     4006: "He's already talking in another tab of yours.",
     4007: "That's the time limit for the demo. Press to talk again.",
   };
+  // ---- "come back later" popup (close code 4003: this visitor's hourly budget is used up) ----
+  // The server's close reason is "rate limited;retry=<seconds>". Shared with live.js via window.FishComeBack.
+  function comeBack(reason) {
+    const m = /retry=(\d+)/.exec(reason || "");
+    const secs = m ? +m[1] : 30 * 60;
+    const at = new Date(Date.now() + secs * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    const mins = Math.ceil(secs / 60);
+    const inAbout = mins <= 2 ? "in a minute or two" : mins >= 55 ? "in about an hour" : `in about ${mins} minutes`;
+    let scrim = document.getElementById("cbscrim"), modal = document.getElementById("cbmodal");
+    if (!modal) {
+      scrim = document.createElement("div"); scrim.className = "scrim"; scrim.id = "cbscrim";
+      modal = document.createElement("div"); modal.className = "modal"; modal.id = "cbmodal";
+      modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true"); modal.setAttribute("aria-labelledby", "cbh");
+      modal.innerHTML = '<div class="box"><button class="x" aria-label="Close">&times;</button>' +
+        '<h2 id="cbh">Time for a little fish break</h2>' +
+        '<p>You\'ve had a lot of fun with the fish this hour. He needs to rest his voice for a bit.</p>' +
+        '<p>Come back at <b id="cbat"></b> (<span id="cbin"></span>) and he\'ll be ready to talk again.</p>' +
+        '<button class="ok">OK, see you then</button></div>';
+      document.body.append(scrim, modal);
+      const close = () => { scrim.classList.remove("on"); modal.classList.remove("on"); };
+      modal.querySelector(".x").onclick = close; modal.querySelector(".ok").onclick = close;
+      scrim.onclick = close;
+      modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+    }
+    modal.querySelector("#cbat").textContent = at;
+    modal.querySelector("#cbin").textContent = inAbout;
+    scrim.classList.add("on"); modal.classList.add("on");
+    modal.querySelector(".ok").focus();
+    track("fish_talk_limit", { minutes: mins });
+    return `Fish break: come back at ${at} to talk again.`;
+  }
+  window.FishComeBack = comeBack;
+
   function wsUrl() {
     const q = new URLSearchParams(location.search).get("server");
     let u = q || (WS_URL_CFG.startsWith("__") ? "" : WS_URL_CFG);
@@ -228,6 +262,7 @@
     ws.onclose = (e) => {
       clearTimeout(connTimer);
       if (my !== session) return;
+      if (e.code === 4003) { const note = comeBack(e.reason); if (!opened) { stopMic(); ws = null; session++; idle(note); return; } return finish(note, my); }
       if (!opened) { stopMic(); ws = null; session++; idle(CLOSE_MSG[e.code] || "The fish is offline right now. Come back soon."); return; }
       if (CLOSE_MSG[e.code]) return finish(CLOSE_MSG[e.code], my);
       finish(gotAny ? "" : "The fish is offline right now. Come back soon.", my);

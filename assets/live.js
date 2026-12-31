@@ -264,6 +264,11 @@
     ws.onclose = (e) => {
       clearTimeout(connTimer);
       if (my !== session) return;
+      if (e.code === 4003 && window.FishComeBack) {  // hourly budget used: popup with when to come back (talk.js)
+        const note = window.FishComeBack(e.reason);
+        if (!opened) { session++; teardown(); idle(note); return; }
+        return finish(note, my);
+      }
       if (!opened) { session++; teardown(); idle(CLOSE_MSG[e.code] || OFFLINE); return; }
       if (CLOSE_MSG[e.code]) return finish(CLOSE_MSG[e.code], my);
       finish(gotAny ? "" : OFFLINE, my);
