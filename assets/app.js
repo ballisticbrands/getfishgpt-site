@@ -51,12 +51,12 @@ for (const id of OVERLAYS) {
 function setOverlay(id, animate, dir) {
   const want = OVERLAYS.has(id) ? id : null;
   if (want === ovId) return;
-  if (ovEl) ovEl.style.transform = animate ? `translateX(${-dir * 100}%)` : "translateX(100%)";
+  if (ovEl) ovEl.style.transform = animate ? `translateX(${-dir * 108}%)` : "translateX(108%)";
   ovId = want; ovEl = want ? OV[want] : null;
   if (!ovEl) return;
   const el = ovEl;
   if (!animate) { el.style.transition = "none"; el.style.transform = "translateX(0)"; void el.offsetWidth; el.style.transition = ""; return; }
-  el.style.transition = "none"; el.style.transform = `translateX(${dir * 100}%)`; void el.offsetWidth;  // jump to the start side
+  el.style.transition = "none"; el.style.transform = `translateX(${dir * 108}%)`; void el.offsetWidth;  // jump to the start side
   el.style.transition = ""; el.style.transform = "translateX(0)";
 }
 
